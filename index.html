@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlavourFolio – Recipe Finder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">🍳</div>
+        <div class="logo-text">
+          <span class="logo-name">FlavourFolio</span>
+          <span class="logo-sub">Recipe Finder</span>
+        </div>
+      </div>
+
+      <!-- ========== NAV ========== -->
+      <nav>
+        <a href="#home"      class="nav-link active" data-section="home">
+          <span class="nav-icon">🏠</span> Home
+        </a>
+        <a href="#recipes"   class="nav-link"        data-section="recipes">
+          <span class="nav-icon">🍽️</span> Recipes
+        </a>
+        <a href="#favorites" class="nav-link"        data-section="favorites">
+          <span class="nav-icon">♥</span> Favourites
+          <span id="fav-count" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- ── HERO ── -->
+    <section id="home" class="hero-section active-section">
+      <div class="hero-content">
+        <div class="hero-pill">✦ 10 Curated Recipes</div>
+        <h2>Cook Something <br><span class="gradient-text">Extraordinary</span></h2>
+        <p>Search by ingredient, filter by category, and save your favourites — your personal recipe book, reimagined.</p>
+        <div class="hero-btns">
+          <button class="btn-glow" onclick="switchSection('recipes')">Explore Recipes →</button>
+          <button class="btn-ghost" onclick="switchSection('favorites')">My Favourites ♥</button>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-float-card c1">🥞<span>Pancakes</span></div>
+        <div class="hero-float-card c2">🍛<span>Butter Chicken</span></div>
+        <div class="hero-float-card c3">🍫<span>Lava Cake</span></div>
+        <div class="hero-float-card c4">🥗<span>Caesar Salad</span></div>
+        <div class="hero-float-card c5">🍝<span>Bolognese</span></div>
+      </div>
+    </section>
+
+    <!-- ── RECIPES ── -->
+    <section id="recipes" class="recipes-section">
+
+      <div class="section-header">
+        <h2 class="section-title">Find a <span class="gradient-text">Recipe</span></h2>
+        <p class="section-sub">Search by ingredient or browse by category</p>
+      </div>
+
+      <!-- Search Panel -->
+      <div class="search-panel glass-card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search ingredient or recipe name…"
+              autocomplete="off"
+            />
+          </div>
+          <button id="search-btn" class="btn-glow">Search</button>
+          <button id="clear-btn"  class="btn-ghost-sm">✕ Clear</button>
+        </div>
+        <p id="search-error" class="error-msg" aria-live="polite"></p>
+        <div class="category-filters" id="category-filters">
+          <span class="filter-label">Categories:</span>
+        </div>
+      </div>
+
+      <!-- Recipe Results -->
+      <div id="recipe-results" class="recipe-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ── FAVOURITES ── -->
+    <section id="favorites" class="favorites-section">
+      <div class="section-header">
+        <h2 class="section-title">My <span class="gradient-text">Favourites</span></h2>
+        <p class="section-sub">Your saved recipes, all in one place</p>
+      </div>
+      <p id="fav-empty" class="empty-msg">
+        <span class="empty-icon">🍽️</span><br>
+        No favourites yet — explore recipes and add some!
+      </p>
+      <div id="favorites-list" class="recipe-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">🍳 FlavourFolio</div>
+      <p>&copy; 2026 FlavourFolio. All rights reserved.</p>
+      <p>Contact: <a href="mailto:hello@flavourfolio.com">ikramullah350002gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
